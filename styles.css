@@ -1,0 +1,1008 @@
+/* ============================================================
+   ИП Решетова Юлия Сергеевна — современный дизайн-система
+   ============================================================ */
+
+/* ---------- Цветовые переменные и базовые настройки ---------- */
+:root {
+  --color-primary: #092b50;
+  --color-primary-dark: #07203d;
+  --color-accent: #1671bd;
+  --color-accent-light: #4ca6e7;
+  --color-text: #172334;
+  --color-text-muted: #607084;
+  --color-bg: #ffffff;
+  --color-bg-alt: #f4f7fb;
+  --color-border: #e8edf2;
+  --color-white: #ffffff;
+  --color-gradient-start: #071d36;
+  --color-gradient-mid: #0a315b;
+  --color-gradient-end: #0b477b;
+
+  --font-family: 'Manrope', Arial, sans-serif;
+  --font-size-base: 16px;
+  --line-height-base: 1.6;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 8px rgba(7, 29, 54, 0.06);
+  --shadow-md: 0 8px 24px rgba(7, 29, 54, 0.10);
+  --shadow-lg: 0 20px 40px rgba(7, 29, 54, 0.14);
+
+  --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1180px;
+  --container-pad: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.container {
+  width: min(var(--container-max), calc(100% - var(--container-pad) * 2));
+  margin: 0 auto;
+}
+
+.section {
+  padding: 96px 0;
+}
+
+.section-kicker {
+  font-size: 11px;
+  letter-spacing: 0.19em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section-heading {
+  margin-bottom: 48px;
+}
+
+.section-heading > h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  margin: 0 0 14px;
+  color: var(--color-primary);
+}
+
+.section-heading > p {
+  font-size: 16px;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+  text-decoration: none;
+}
+
+.button-primary {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+.button-primary:hover {
+  background: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+.button-ghost:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* ---------- Шапка ---------- */
+.site-header {
+  height: 72px;
+  background: var(--color-white);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav-wrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand img {
+  width: 68px;
+  height: 60px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand strong {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+}
+
+.brand small {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+  margin-top: 3px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.main-nav a {
+  color: var(--color-text-muted);
+}
+
+.main-nav a:hover {
+  color: var(--color-accent);
+}
+
+.main-nav .nav-phone {
+  color: var(--color-primary);
+  font-size: 14px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 24px;
+  color: var(--color-primary);
+  cursor: pointer;
+  padding: 6px;
+  line-height: 1;
+}
+
+/* ---------- Герой ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-gradient-start) 0%, var(--color-gradient-mid) 50%, var(--color-gradient-end) 100%);
+  color: var(--color-white);
+  padding: 96px 0 64px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(circle at 80% 15%, rgba(22, 113, 189, 0.18) 0%, transparent 55%);
+}
+
+.hero-glow {
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  filter: blur(110px);
+  opacity: 0.25;
+  right: 6%;
+  top: 15%;
+  z-index: 0;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-copy {
+  max-width: 560px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.19em;
+  font-weight: 800;
+  color: var(--color-accent-light);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.eyebrow-line {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 2px;
+  background: var(--color-accent-light);
+}
+
+.hero h1 {
+  font-size: clamp(40px, 5.5vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  margin: 0 0 24px;
+  color: var(--color-white);
+}
+
+.hero-lead {
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 32px;
+}
+
+.hero-lead p {
+  margin: 0 0 12px;
+}
+
+.hero-lead p:last-child {
+  margin-bottom: 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.hero-note {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.note-line {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.hero-visual {
+  position: relative;
+}
+
+.visual-ring {
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.hero-visual img {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 40px;
+}
+
+.scroll-cue {
+  color: var(--color-accent-light);
+  font-weight: 700;
+}
+
+/* ---------- Trust-полоска ---------- */
+.trust-strip {
+  background: var(--color-bg-alt);
+  padding: 32px 0;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: center;
+  text-align: center;
+}
+
+.trust-grid div {
+  padding: 16px 12px;
+}
+
+.trust-grid strong {
+  display: block;
+  font-size: 17px;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.trust-grid span {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- О компании ---------- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.two-col.reverse {
+  grid-template-columns: 1fr 1fr;
+}
+
+.about-media .media-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  background: var(--color-bg-alt);
+}
+
+.about-media .media-frame img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+}
+
+.large-text {
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--color-primary);
+  margin: 0 0 16px;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.text-link:hover {
+  color: var(--color-primary);
+}
+
+/* ---------- Услуги ---------- */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.service-card {
+  padding: 30px 26px;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent-light);
+}
+
+.service-card.featured {
+  border: 1px solid var(--color-accent);
+  background: linear-gradient(180deg, var(--color-bg) 0%, rgba(22, 113, 189, 0.04) 100%);
+}
+
+.service-card.featured h3 {
+  color: var(--color-primary);
+}
+
+.service-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-alt);
+  color: var(--color-accent);
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.service-card.featured .service-icon {
+  background: rgba(22, 113, 189, 0.12);
+}
+
+.card-index {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  font-weight: 800;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.service-card h3 {
+  font-size: 17px;
+  margin: 0 0 12px;
+  color: var(--color-primary);
+}
+
+.service-card p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.fine-print {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 32px;
+  text-align: center;
+}
+
+/* ---------- Преимущества ---------- */
+.advantage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.advantage-card {
+  padding: 30px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.advantage-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: rgba(22, 113, 189, 0.10);
+  color: var(--color-accent);
+  font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.advantage-card h4 {
+  font-size: 16px;
+  margin: 0 0 10px;
+  color: var(--color-primary);
+}
+
+.advantage-card p {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ---------- Процесс ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+  margin-top: 10px;
+}
+
+.step {
+  position: relative;
+  padding-left: 26px;
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 28px;
+  width: 2px;
+  height: calc(100% - 56px);
+  background: var(--color-border);
+}
+
+.step:first-child::before {
+  display: none;
+}
+
+.step span {
+  position: relative;
+  z-index: 1;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-accent);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.step h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+  color: var(--color-primary);
+}
+
+.step p {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ---------- Заявка ---------- */
+.request-section {
+  background: var(--color-bg-alt);
+}
+
+.request-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.request-contact {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+  font-size: 14px;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.request-contact a {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.request-contact a:hover {
+  color: var(--color-accent);
+}
+
+.request-form {
+  padding: 36px 32px;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+.form-label input,
+.form-label textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-label input:focus,
+.form-label textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(22, 113, 189, 0.12);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.form-label textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.form-hint {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 10px;
+}
+
+.form-status {
+  font-size: 13px;
+  margin-top: 14px;
+  min-height: 20px;
+}
+
+/* ---------- FAQ ---------- */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.faq-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.faq-item summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--color-primary);
+  cursor: pointer;
+  list-style: none;
+  background: var(--color-bg-alt);
+  transition: background var(--transition);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:hover {
+  background: rgba(22, 113, 189, 0.06);
+}
+
+.faq-item p {
+  padding: 0 20px 18px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ---------- Подвал ---------- */
+.site-footer {
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: 64px 0 32px;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.footer-brand .brand img {
+  width: 56px;
+  height: 50px;
+}
+
+.footer-brand .brand span strong {
+  font-size: 15px;
+  color: var(--color-white);
+}
+
+.footer-brand .brand span small {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-brand p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 16px;
+  line-height: 1.7;
+}
+
+.footer-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-accent-light);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.footer-main .footer-email {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-main a {
+  color: var(--color-white);
+}
+
+.footer-main a:hover {
+  color: var(--color-accent-light);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 24px;
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-copy {
+    max-width: none;
+  }
+
+  .hero-visual {
+    text-align: center;
+  }
+
+  .hero-visual img {
+    width: min(700px, 90vw);
+  }
+
+  .request-grid,
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    height: 64px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--color-white);
+    padding: 20px 24px 24px;
+    box-shadow: var(--shadow-md);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav .nav-phone {
+    font-size: 15px;
+    padding: 10px 0;
+    border-top: 1px solid var(--color-border);
+    margin-top: 8px;
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero {
+    padding: 80px 0 52px;
+  }
+
+  .hero h1 {
+    font-size: clamp(34px, 10vw, 56px);
+  }
+
+  .hero-lead {
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .trust-grid strong {
+    font-size: 14px;
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+
+  .section-heading > h2 {
+    font-size: clamp(24px, 6vw, 36px);
+  }
+
+  .two-col,
+  .request-grid {
+    gap: 32px;
+  }
+
+  .about-media .media-frame img {
+    height: 320px;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .service-card {
+    padding: 24px 18px;
+    min-height: 300px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .step::before {
+    left: 6px;
+    top: 22px;
+    height: calc(100% - 44px);
+  }
+
+  .request-form {
+    padding: 28px 22px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    min-height: unset;
+  }
+
+  .hero-visual img {
+    width: 100%;
+  }
+
+  .trust-grid {
+    grid-template-columns: 1fr;
+  }
+}
